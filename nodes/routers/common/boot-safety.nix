@@ -30,11 +30,11 @@ in
   # A kernel panic reboots after 10s instead of freezing the machine.
   boot.kernel.sysctl."kernel.panic" = 10;
 
-  systemd.watchdog = {
-    runtimeTime = "30s";
+  systemd.settings.Manager = {
+    RuntimeWatchdogSec = "30s";
     # Don't leave the hardware watchdog armed into the next boot, which may be
     # an older generation that doesn't feed it.
-    rebootTime = "0";
+    RebootWatchdogSec = "0";
   };
 
   systemd.services.router-reachability = {
