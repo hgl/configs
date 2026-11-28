@@ -14,5 +14,8 @@
     domains = [ config.networking.fqdn ];
     zone = config.networking.domain;
     passwordFile = config.sops.secrets.ddnsCloudflareToken.path;
+    # The first attempt after a reboot often fails because DNS isn't up yet,
+    # and the default 5m backoff after a failure would outlast the interval.
+    extraConfig = "min-error-interval=1m";
   };
 }
