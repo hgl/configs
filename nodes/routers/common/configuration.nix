@@ -15,6 +15,7 @@
     ./nginx.nix
     ./ddns.nix
     ./tailscale.nix
+    ./boot-safety.nix
   ];
 
   boot = {
