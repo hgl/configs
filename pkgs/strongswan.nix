@@ -1,42 +1,21 @@
+# nixpkgs' strongswan with only the plugins the routers use, built as a single
+# static binary. Version, source, and patches come from nixpkgs.
 {
   lib,
   stdenv,
-  fetchFromGitHub,
+  strongswan,
   openssl,
   gmp,
-  systemd,
-  autoreconfHook,
-  pkg-config,
-  perl,
-  gperf,
-  bison,
-  flex,
+  systemdLibs,
   python3,
 }:
-stdenv.mkDerivation (finalAttrs: {
-  pname = "strongswan";
-  version = "6.1.0";
-  src = fetchFromGitHub {
-    owner = "strongswan";
-    repo = "strongswan";
-    rev = finalAttrs.version;
-    hash = "sha256-Uqyyju7mi/ERQLo4oAAxX2FzpHzulyrManX8NN4ESAo=";
-  };
-  enableParallelBuilding = true;
-  dontPatchELF = true;
-  nativeBuildInputs = [
-    pkg-config
-    autoreconfHook
-    perl
-    gperf
-    bison
-    flex
-    python3
-  ];
+strongswan.overrideAttrs (prev: {
+  # configure needs python to resolve plugin constructors in a static build
+  nativeBuildInputs = prev.nativeBuildInputs ++ [ python3 ];
   buildInputs = [
     openssl
     gmp
-    systemd.dev
+    systemdLibs
   ];
   NIX_LDFLAGS = lib.optionalString stdenv.cc.isGNU "-lgcc_s";
   configureFlags = [
