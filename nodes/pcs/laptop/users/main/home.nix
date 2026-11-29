@@ -3,6 +3,7 @@
   pkgs,
   pkgs',
   modules',
+  bundles',
   nodes,
   ...
 }:
@@ -13,7 +14,7 @@
     modules'.node
     modules'.python
     modules'.karabiner
-    modules'.emacs-macport
+    bundles'.emacs.modules.emacs-macport
     modules'.vscode
     modules'.ghostty
   ];

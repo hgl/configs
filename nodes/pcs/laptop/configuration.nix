@@ -3,12 +3,13 @@
   pkgs,
   nodes,
   modules',
+  bundles',
   ...
 }:
 {
   imports = [
     modules'.postgresql
-    modules'.emacs-macport
+    bundles'.emacs.modules.emacs-macport
     ./utm.nix
   ];
 

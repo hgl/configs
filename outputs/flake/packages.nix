@@ -10,7 +10,7 @@
     claude-code = nodes.vm-nixos.config.home-manager.users.hgl.programs.claude-code.package;
   };
   aarch64-darwin = {
-    emacs-macport = nodes.laptop.pkgs'.emacs-macport;
+    emacs-macport = nodes.laptop.bundles'.emacs.pkgs.emacs-macport;
     codex = nodes.laptop.pkgs'.codex;
     claude-code = nodes.laptop.pkgs'.claude-code;
   };
