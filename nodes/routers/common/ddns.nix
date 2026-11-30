@@ -1,9 +1,15 @@
 {
   config,
+  lib,
   ...
 }:
 {
   sops.secrets.ddnsCloudflareToken = { };
+
+  # Only the timer runs ddclient. A switch that restarts nscd would otherwise
+  # also start ddclient while nscd is down, and without nscd its pre-start
+  # can't resolve the dynamic user it runs as.
+  systemd.services.ddclient.wantedBy = lib.mkForce [ ];
 
   services.ddclient = {
     enable = true;
