@@ -42,6 +42,10 @@
     reattach = true;
   };
 
+  # The open-source tailscaled, not the GUI app: only it can run Tailscale SSH
+  # on macOS. SSH itself is a runtime pref: `sudo tailscale set --ssh`.
+  services.tailscale.enable = true;
+
   services.postgresql = {
     enable = true;
     package = pkgs.postgresql_18_jit;
