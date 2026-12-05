@@ -46,7 +46,13 @@ in
     }
   ];
 
-  programs.ssh.knownHosts.${host}.publicKeyFile = hostKey;
+  # Copied into the store on its own, not as a path inside the repository.
+  programs.ssh.knownHosts.${host}.publicKeyFile = lib.mkIf (hostKey != null) (
+    builtins.path {
+      path = hostKey;
+      name = "${appNode.name}-ssh-host-key.pub";
+    }
+  );
 
   systemd.tmpfiles.rules = [
     "d /var/backup 0755 root root -"

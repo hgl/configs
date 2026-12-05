@@ -68,17 +68,31 @@ in
     path = lib.mkForce [ ];
   };
 
+  # Each file is copied into the store on its own: a path inside the flake's
+  # source would make the system refer to the whole repository.
   sops.secrets."ipsec-server.key" = {
-    sopsFile = "${nodes.current.privatePath}/vpn/ipsec/server.key";
+    sopsFile = builtins.path {
+      path = "${nodes.current.privatePath}/vpn/ipsec/server.key";
+      name = "ipsec-server.key";
+    };
     format = "binary";
   };
   environment.etc = {
     "swanctl/ecdsa/server.key".source = config.sops.secrets."ipsec-server.key".path;
-    "swanctl/x509/server.crt".source = "${nodes.current.privatePath}/vpn/ipsec/server.crt";
-    "swanctl/x509ca/ca.crt".source = "${privatePath}/vpn/ipsec/ca.crt";
+    "swanctl/x509/server.crt".source = builtins.path {
+      path = "${nodes.current.privatePath}/vpn/ipsec/server.crt";
+      name = "ipsec-server.crt";
+    };
+    "swanctl/x509ca/ca.crt".source = builtins.path {
+      path = "${privatePath}/vpn/ipsec/ca.crt";
+      name = "ipsec-ca.crt";
+    };
   }
   // lib.optionalAttrs (lib.pathExists "${privatePath}/vpn/ipsec/clients.crl") {
-    "swanctl/x509crl/clients.crl".source = "${privatePath}/vpn/ipsec/clients.crl";
+    "swanctl/x509crl/clients.crl".source = builtins.path {
+      path = "${privatePath}/vpn/ipsec/clients.crl";
+      name = "ipsec-clients.crl";
+    };
   };
 
   networkd.interfaces.wan.nftables.chains.filter.input.filter = ''

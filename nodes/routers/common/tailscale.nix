@@ -6,7 +6,11 @@
 }:
 {
   sops.secrets.tailscale-authkey = {
-    sopsFile = "${nodes.current.privatePath}/vpn/tailscale/authkey";
+    # Copied into the store on its own, not as a path inside the repository.
+    sopsFile = builtins.path {
+      path = "${nodes.current.privatePath}/vpn/tailscale/authkey";
+      name = "tailscale-authkey";
+    };
     format = "binary";
   };
   services.tailscale = {
