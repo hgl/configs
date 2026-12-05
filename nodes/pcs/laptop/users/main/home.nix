@@ -3,7 +3,6 @@
   pkgs,
   pkgs',
   modules',
-  bundles',
   nodes,
   ...
 }:
@@ -14,7 +13,7 @@
     modules'.node
     modules'.python
     modules'.karabiner
-    bundles'.emacs.modules.emacs-macport
+    modules'.emacs-macport
     modules'.vscode
     modules'.ghostty
   ];
@@ -28,7 +27,7 @@
     settings = {
       "vm-nixos" = {
         HostName = "vm-nixos.local";
-        User = nodes.vm-nixos.users.main.name;
+        User = nodes.hosts.vm-nixos.users.main.name;
         IdentityFile = "~/.ssh/id_ed25519.pub";
         IdentitiesOnly = true;
       };

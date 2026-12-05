@@ -47,7 +47,7 @@
       };
       "laptop" = {
         hostname = "laptop.local";
-        user = nodes.laptop.users.main.name;
+        user = nodes.hosts.laptop.users.main.name;
       };
     };
   };

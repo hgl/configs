@@ -61,7 +61,7 @@ in
       isSystemUser = true;
       shell = pkgs.bash;
       openssh.authorizedKeys.keyFiles = [
-        "${nodes.r0.privatePath}/fs/root/.ssh/id_nbhwj.pub"
+        "${nodes.hosts.r0.privatePath}/fs/root/.ssh/id_nbhwj.pub"
       ];
     };
     services.phpfpm.pools.wordpress-nbhwj = {

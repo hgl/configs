@@ -28,7 +28,7 @@
       NBHWJ_REPO2=$(< ${config.sops.secrets.backupNbhwjRepo2.path}) \
       NBHWJ_REPO2_PASSWORD=$(< ${config.sops.secrets.backupNbhwjRepo2Password.path}) \
       ssh -i /root/.ssh/id_nbhwj -o 'SendEnv NBHWJ_*' \
-        wordpress-nbhwj@${nodes.s0.config.networking.fqdn}
+        wordpress-nbhwj@${nodes.hosts.s0.config.networking.fqdn}
     '';
     startAt = "*-*-* 05:00:00";
   };
