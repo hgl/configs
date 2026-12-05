@@ -4,7 +4,6 @@
   ...
 }:
 {
-  inherit (inputs.nixverse.lib) concatMapAttrsToList;
   inherit (inputs.nix-networkd-unstable-nixos.lib) decToHex;
   addressPortString =
     {

@@ -1,6 +1,5 @@
 {
   lib,
-  lib',
   config,
   ...
 }:
@@ -31,40 +30,50 @@ in
       enable-ra = true;
       server = [ adguardhome ];
       interface = lib.attrNames dnsInterfaces;
-      no-dhcp-interface = lib'.concatMapAttrsToList (
-        _: interface: lib.optional (!(interface.dhcpServer.enable or false)) interface.name
-      ) dnsInterfaces;
-      dhcp-range = lib'.concatMapAttrsToList (
-        _: interface:
-        lib.optionals (interface.dhcpServer.enable or false) [
-          "::,constructor:${interface.name},slaac,7d"
-          (lib.concatStringsSep "," [
-            interface.dhcpServer.poolv4.startIp
-            interface.dhcpServer.poolv4.endIp
-          ])
-        ]
-      ) dnsInterfaces;
-      interface-name = lib'.concatMapAttrsToList (
-        _: interface:
-        lib.optionals (!(interface.quarantine.enable or false)) (
-          map (domain: "${domain},${interface.name}") (
-            [
-              config.networking.hostName
-              config.networking.fqdn
-            ]
-            ++ config.networkd.hostNameAliases
+      no-dhcp-interface = lib.concatAttrValues (
+        lib.mapAttrs (
+          _: interface: lib.optional (!(interface.dhcpServer.enable or false)) interface.name
+        ) dnsInterfaces
+      );
+      dhcp-range = lib.concatAttrValues (
+        lib.mapAttrs (
+          _: interface:
+          lib.optionals (interface.dhcpServer.enable or false) [
+            "::,constructor:${interface.name},slaac,7d"
+            (lib.concatStringsSep "," [
+              interface.dhcpServer.poolv4.startIp
+              interface.dhcpServer.poolv4.endIp
+            ])
+          ]
+        ) dnsInterfaces
+      );
+      interface-name = lib.concatAttrValues (
+        lib.mapAttrs (
+          _: interface:
+          lib.optionals (!(interface.quarantine.enable or false)) (
+            map (domain: "${domain},${interface.name}") (
+              [
+                config.networking.hostName
+                config.networking.fqdn
+              ]
+              ++ config.networkd.hostNameAliases
+            )
           )
-        )
-      ) dnsInterfaces;
-      dhcp-host = lib'.concatMapAttrsToList (
-        _: interface:
-        lib'.concatMapAttrsToList (
-          _: lease:
-          lib.optional lease.enable "${lease.hostName},${lease.macAddress},${
-            interface.ipv4 { inherit (lease) hostId; }
-          }"
-        ) interface.dhcpServer.staticLeases or { }
-      ) dnsInterfaces;
+        ) dnsInterfaces
+      );
+      dhcp-host = lib.concatAttrValues (
+        lib.mapAttrs (
+          _: interface:
+          lib.concatAttrValues (
+            lib.mapAttrs (
+              _: lease:
+              lib.optional lease.enable "${lease.hostName},${lease.macAddress},${
+                interface.ipv4 { inherit (lease) hostId; }
+              }"
+            ) interface.dhcpServer.staticLeases or { }
+          )
+        ) dnsInterfaces
+      );
     };
   };
 }
