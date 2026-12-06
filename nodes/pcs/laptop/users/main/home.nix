@@ -39,6 +39,7 @@
 
   home.packages = with pkgs; [
     pkgs'.dnsclear
+    pkgs'.antigravity-cli
     mkalias
     tio
   ];
