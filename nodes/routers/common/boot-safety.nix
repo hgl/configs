@@ -37,6 +37,11 @@ in
     RebootWatchdogSec = "0";
   };
 
+  # Blessing only means something during a trial boot. Once that boot's entry
+  # has been marked good, running it again fails, so a deploy that changes the
+  # unit would report it as failed.
+  systemd.services.systemd-bless-boot.restartIfChanged = false;
+
   systemd.services.router-reachability = {
     description = "Confirm the router is reachable before blessing a trial boot";
     requiredBy = [ "boot-complete.target" ];
