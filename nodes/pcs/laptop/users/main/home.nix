@@ -16,6 +16,7 @@
     modules'.emacs-macport
     modules'.vscode
     modules'.ghostty
+    modules'.antigravity-cli
   ];
   home.file = {
     ".hushlogin".text = "";
@@ -39,7 +40,6 @@
 
   home.packages = with pkgs; [
     pkgs'.dnsclear
-    pkgs'.antigravity-cli
     mkalias
     tio
   ];
