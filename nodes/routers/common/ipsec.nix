@@ -1,9 +1,7 @@
 {
   lib,
   config,
-  pkgs',
-  nodes,
-  privatePath,
+  my,
   ...
 }:
 let
@@ -14,7 +12,7 @@ in
 {
   services.strongswan-swanctl = {
     enable = true;
-    package = pkgs'.strongswan;
+    package = my.pkgs.strongswan;
     swanctl = {
       connections = lib.mapAttrs (_: interface: {
         version = 2;
@@ -72,7 +70,7 @@ in
   # source would make the system refer to the whole repository.
   sops.secrets."ipsec-server.key" = {
     sopsFile = builtins.path {
-      path = "${nodes.current.privatePath}/vpn/ipsec/server.key";
+      path = "${my.nodes.current.privatePath}/vpn/ipsec/server.key";
       name = "ipsec-server.key";
     };
     format = "binary";
@@ -80,17 +78,17 @@ in
   environment.etc = {
     "swanctl/ecdsa/server.key".source = config.sops.secrets."ipsec-server.key".path;
     "swanctl/x509/server.crt".source = builtins.path {
-      path = "${nodes.current.privatePath}/vpn/ipsec/server.crt";
+      path = "${my.nodes.current.privatePath}/vpn/ipsec/server.crt";
       name = "ipsec-server.crt";
     };
     "swanctl/x509ca/ca.crt".source = builtins.path {
-      path = "${privatePath}/vpn/ipsec/ca.crt";
+      path = "${my.privatePath}/vpn/ipsec/ca.crt";
       name = "ipsec-ca.crt";
     };
   }
-  // lib.optionalAttrs (lib.pathExists "${privatePath}/vpn/ipsec/clients.crl") {
+  // lib.optionalAttrs (lib.pathExists "${my.privatePath}/vpn/ipsec/clients.crl") {
     "swanctl/x509crl/clients.crl".source = builtins.path {
-      path = "${privatePath}/vpn/ipsec/clients.crl";
+      path = "${my.privatePath}/vpn/ipsec/clients.crl";
       name = "ipsec-clients.crl";
     };
   };

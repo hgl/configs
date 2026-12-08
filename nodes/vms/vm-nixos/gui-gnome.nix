@@ -1,11 +1,11 @@
-{ pkgs, nodes, ... }:
+{ pkgs, my, ... }:
 {
   services.displayManager = {
     gdm.enable = true;
     defaultSession = "gnome";
     autoLogin = {
       enable = true;
-      user = nodes.current.users.main.name;
+      user = my.nodes.current.users.main.name;
     };
   };
 

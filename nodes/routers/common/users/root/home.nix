@@ -1,12 +1,12 @@
 {
-  modules',
+  my,
   pkgs,
   osConfig,
   ...
 }:
 {
   imports = [
-    modules'.fish
+    my.modules.fish
   ];
   programs.helix = {
     enable = true;

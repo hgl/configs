@@ -1,1 +1,1 @@
-{ inputs' }: inputs'.llm-agents.packages.codex
+{ my }: my.inputs'.llm-agents.packages.codex

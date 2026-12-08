@@ -2,7 +2,7 @@
 # domain, in the nginx virtual host app.nix serves the site from.
 {
   lib,
-  nodes,
+  my,
   service,
   ...
 }:
@@ -10,13 +10,13 @@ let
   cfg = service.config;
   mainDomain = lib.head cfg.domains;
   # The names of the hosts playing each of the service's roles.
-  playing = role: lib.attrNames nodes.services.${service.name}.roles.${role}.hosts;
+  playing = role: lib.attrNames my.nodes.services.${service.name}.roles.${role}.hosts;
 in
 {
   assertions = [
     {
-      assertion = playing "app" == [ nodes.current.name ];
-      message = "Service ${service.name}: the app role must run on the proxy's node, ${nodes.current.name}, and on no other node.";
+      assertion = playing "app" == [ my.nodes.current.name ];
+      message = "Service ${service.name}: the app role must run on the proxy's node, ${my.nodes.current.name}, and on no other node.";
     }
   ];
 

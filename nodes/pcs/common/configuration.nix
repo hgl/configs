@@ -1,4 +1,4 @@
-{ pkgs, nodes, ... }:
+{ pkgs, my, ... }:
 {
   nix = {
     settings = {
@@ -12,7 +12,7 @@
     config.allowUnfree = true;
   };
   users.users = {
-    ${nodes.current.users.main.name} = {
+    ${my.nodes.current.users.main.name} = {
       description = "Glen Huang";
       shell = pkgs.fish;
     };

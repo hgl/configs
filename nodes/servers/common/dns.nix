@@ -1,6 +1,6 @@
 {
   lib,
-  lib',
+  my,
   config,
   ...
 }:
@@ -21,7 +21,7 @@
   #     upstream = map (
   #       address:
   #       "udp:${
-  #         lib'.addressPortString {
+  #         my.lib.addressPortString {
   #           inherit address;
   #           port = 53;
   #         }

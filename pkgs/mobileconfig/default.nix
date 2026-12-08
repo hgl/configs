@@ -1,5 +1,5 @@
 {
-  pkgs',
+  my,
   coreutils,
   util-linux,
   openssl,
@@ -7,7 +7,7 @@
   gnused,
   nixverse,
 }:
-pkgs'.writeShellScriptFile "mobileconfig" {
+my.pkgs.writeShellScriptFile "mobileconfig" {
   path = ./mobileconfig.sh;
   runtimeInputs = [
     coreutils
@@ -16,6 +16,6 @@ pkgs'.writeShellScriptFile "mobileconfig" {
     yq
     gnused
     nixverse
-    pkgs'.cert
+    my.pkgs.cert
   ];
 }

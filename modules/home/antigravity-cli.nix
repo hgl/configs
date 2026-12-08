@@ -1,9 +1,9 @@
 {
-  pkgs',
+  my,
   ...
 }:
 {
-  home.packages = [ pkgs'.antigravity-cli ];
+  home.packages = [ my.pkgs.antigravity-cli ];
   programs.fish.functions.agy = {
     wraps = "agy";
     body = ''

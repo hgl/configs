@@ -1,6 +1,6 @@
-{ config, nodes, ... }:
+{ config, my, ... }:
 let
-  home = config.users.users.${nodes.current.users.main.name}.home;
+  home = config.users.users.${my.nodes.current.users.main.name}.home;
 in
 {
   services.spice-vdagentd.enable = true;

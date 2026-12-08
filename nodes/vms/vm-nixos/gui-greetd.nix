@@ -1,13 +1,13 @@
-{ lib, pkgs, nodes, ... }:
+{ lib, pkgs, my, ... }:
 {
   programs.regreet = {
     enable = true;
   };
   services.greetd.settings = {
-    default_session.user = nodes.current.users.main.name;
+    default_session.user = my.nodes.current.users.main.name;
     initial_session = {
       command = lib.getExe pkgs.hyprland;
-      user = nodes.current.users.main.name;
+      user = my.nodes.current.users.main.name;
     };
   };
 }

@@ -1,15 +1,15 @@
 {
   lib,
   pkgs,
-  services',
+  my,
   ...
 }:
 {
   imports = [
     ./nginx.nix
-    services'.wordpress-nbhwj.config.roles.proxy
-    services'.wordpress-nbhwj.config.roles.app
-    services'.wordpress-nbhwj.config.roles.db
+    my.services.wordpress-nbhwj.config.roles.proxy
+    my.services.wordpress-nbhwj.config.roles.app
+    my.services.wordpress-nbhwj.config.roles.db
     ./matrix.nix
     ./kimai.nix
   ];

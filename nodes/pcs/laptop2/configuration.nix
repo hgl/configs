@@ -1,6 +1,6 @@
-{ nodes, ... }:
+{ my, ... }:
 let
-  user = nodes.current.users.main.name;
+  user = my.nodes.current.users.main.name;
 in
 {
   imports = [

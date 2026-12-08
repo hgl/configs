@@ -1,11 +1,11 @@
 {
-  modules',
+  my,
   osConfig,
   ...
 }:
 {
   imports = [
-    modules'.fish
+    my.modules.fish
   ];
 
   home.stateVersion = osConfig.system.stateVersion;

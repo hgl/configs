@@ -1,10 +1,10 @@
 {
   lib,
-  inputs,
+  my,
   ...
 }:
 {
-  inherit (inputs.nix-networkd-unstable-nixos.lib) decToHex;
+  inherit (my.inputs.nix-networkd-unstable-nixos.lib) decToHex;
   addressPortString =
     {
       address ? "",
@@ -18,6 +18,6 @@
   concatImap0ListToAttrs =
     f: list: lib.zipAttrsWith (name: values: lib.last values) (lib.imap0 f list);
   types = {
-    inherit (inputs.nix-networkd-unstable-nixos.lib.types) taggedSubmodule;
+    inherit (my.inputs.nix-networkd-unstable-nixos.lib.types) taggedSubmodule;
   };
 }

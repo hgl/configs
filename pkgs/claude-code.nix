@@ -1,1 +1,1 @@
-{ inputs' }: inputs'.llm-agents.packages.claude-code
+{ my }: my.inputs'.llm-agents.packages.claude-code

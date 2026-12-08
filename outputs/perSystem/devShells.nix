@@ -1,11 +1,11 @@
 {
-  outputs',
+  my,
   pkgs,
   ...
 }:
 {
   default = pkgs.mkShellNoCC {
     name = "shell";
-    packages = outputs'.devShellPackages;
+    packages = my.outputs'.devShellPackages;
   };
 }

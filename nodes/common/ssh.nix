@@ -1,7 +1,7 @@
 {
   lib,
   pkgs,
-  nodes,
+  my,
   ...
 }:
 let
@@ -22,17 +22,17 @@ let
 in
 lib.mkMerge (
   lib.optional
-    (lib.elem nodes.current.name [
+    (lib.elem my.nodes.current.name [
       "vm-nixos"
       "laptop"
       "laptop2"
     ])
     {
-      users.users.${nodes.current.users.main.name} = {
+      users.users.${my.nodes.current.users.main.name} = {
         openssh.authorizedKeys.keys = hglKeys;
       };
     }
-  ++ lib.optional (nodes.current.os == "nixos") {
+  ++ lib.optional (my.nodes.current.os == "nixos") {
     users.users.root = {
       openssh.authorizedKeys.keys = hglKeys;
     };
@@ -45,7 +45,7 @@ lib.mkMerge (
       };
     };
   }
-  ++ lib.optional (nodes.current.os == "darwin") {
+  ++ lib.optional (my.nodes.current.os == "darwin") {
     users.users.root = {
       openssh.authorizedKeys.keys = hglKeys;
     };
@@ -58,18 +58,18 @@ lib.mkMerge (
       '';
     };
   }
-  ++ lib.optional (nodes.current.name == "vm-nixos") {
+  ++ lib.optional (my.nodes.current.name == "vm-nixos") {
     users.users.root = {
       openssh.authorizedKeys.keys = [ builderKey ];
     };
   }
-  ++ lib.optional (nodes.current.groups ? servers) {
+  ++ lib.optional (my.nodes.current.groups ? servers) {
     services.nginx.virtualHosts.host.locations."= /keys".alias = keysScript;
   }
-  ++ lib.optional (nodes.current.name == "s0") {
+  ++ lib.optional (my.nodes.current.name == "s0") {
     services.nginx.virtualHosts.main.locations."= /keys".alias = keysScript;
   }
-  ++ lib.optional (nodes.current.groups ? routers) {
+  ++ lib.optional (my.nodes.current.groups ? routers) {
     services.nginx.virtualHosts.host.locations."= /keys".alias = keysScript;
   }
 )

@@ -1,5 +1,5 @@
 {
-  lib',
+  my,
   pkgs,
   config,
   ...
@@ -70,7 +70,7 @@ in
         };
         "/_matrix" = {
           proxyPass = "http://${
-            lib'.addressPortString {
+            my.lib.addressPortString {
               address = "::1";
               inherit port;
             }
@@ -78,7 +78,7 @@ in
         };
         "/_synapse/client" = {
           proxyPass = "http://${
-            lib'.addressPortString {
+            my.lib.addressPortString {
               address = "::1";
               inherit port;
             }

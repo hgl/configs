@@ -1,14 +1,13 @@
 {
   config,
   pkgs,
-  nodes,
-  modules',
+  my,
   ...
 }:
 {
   imports = [
-    modules'.postgresql
-    modules'.emacs-macport
+    my.modules.postgresql
+    my.modules.emacs-macport
     ./utm.nix
   ];
 
@@ -59,7 +58,7 @@
   };
 
   users.users = {
-    ${nodes.current.users.main.name}.home = "/Users/${nodes.current.users.main.name}";
+    ${my.nodes.current.users.main.name}.home = "/Users/${my.nodes.current.users.main.name}";
     root.home = "/var/root";
   };
 
@@ -68,7 +67,7 @@
     computerName = "Glen’s Laptop";
   };
 
-  system.primaryUser = nodes.current.users.main.name;
+  system.primaryUser = my.nodes.current.users.main.name;
 
   system.stateVersion = 6;
 }

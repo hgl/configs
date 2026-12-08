@@ -1,17 +1,16 @@
 {
   pkgs,
-  pkgs',
-  inputs',
+  my,
   ...
 }:
 let
   buildGoModule = pkgs.buildGoModule;
 in
 {
-  cert = pkgs'.cert;
-  key-cert-match = pkgs'.key-cert-match;
-  llm = pkgs'.llm;
-  mobileconfig = pkgs'.mobileconfig;
-  nixverse = inputs'.nixverse.packages.nixverse;
-  tailscale-utils = pkgs'.tailscale-utils.override { inherit buildGoModule; };
+  cert = my.pkgs.cert;
+  key-cert-match = my.pkgs.key-cert-match;
+  llm = my.pkgs.llm;
+  mobileconfig = my.pkgs.mobileconfig;
+  nixverse = my.inputs'.nixverse.packages.nixverse;
+  tailscale-utils = my.pkgs.tailscale-utils.override { inherit buildGoModule; };
 }

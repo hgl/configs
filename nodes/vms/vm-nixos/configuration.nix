@@ -1,4 +1,4 @@
-{ pkgs, nodes, ... }:
+{ pkgs, my, ... }:
 {
   imports = [
     ./utm-vf.nix
@@ -40,7 +40,7 @@
     root = {
       shell = pkgs.fish;
     };
-    ${nodes.current.users.main.name} = {
+    ${my.nodes.current.users.main.name} = {
       isNormalUser = true;
       shell = pkgs.fish;
       extraGroups = [ "wheel" ];

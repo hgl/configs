@@ -1,13 +1,13 @@
 {
   pkgs,
   modulesPath,
-  inputs',
+  my,
   ...
 }:
 {
   imports = [
     "${modulesPath}/profiles/minimal.nix"
-    inputs'.nix-networkd.modules.nix-networkd
+    my.inputs'.nix-networkd.modules.nix-networkd
     ./bbr.nix
     ./dns.nix
     ./nginx.nix

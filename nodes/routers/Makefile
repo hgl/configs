@@ -41,7 +41,7 @@ define DefineRouter
 		-batch \
 		-out $$@
   build/nodes/$(1)/vpn/server.domain: nodes/routers/group.nix | build/nodes/$(1)/vpn
-	nixverse eval 'nodes.hosts.$(1).config.networking.fqdn' >$$@
+	nixverse eval 'my.nodes.hosts.$(1).config.networking.fqdn' >$$@
 
   private/nodes/routers/$(1)/vpn/tailscale/authkey: private/nodes/routers/common/vpn/tailscale/authkey | private/nodes/routers/$(1)/vpn/tailscale
 	nixverse secrets decrypt $$< | nixverse secrets encrypt --node $(1) --out $$@ -

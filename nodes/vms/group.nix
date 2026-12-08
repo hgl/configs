@@ -1,15 +1,15 @@
 {
   common =
-    { lib, nodes, ... }:
+    { lib, my, ... }:
     {
       system = lib.mkDefault "aarch64-linux";
       channel = lib.mkDefault "unstable";
       deploy = {
-        targetHost = lib.mkDefault "root@${nodes.current.name}.local";
+        targetHost = lib.mkDefault "root@${my.nodes.current.name}.local";
       };
     };
   vm-nixos =
-    { lib, nodes, ... }:
+    { lib, my, ... }:
     {
       install.targetHost = "root@192.168.64.21";
       users.main.name = "hgl";

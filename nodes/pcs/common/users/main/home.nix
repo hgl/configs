@@ -1,17 +1,16 @@
 {
   lib,
   pkgs,
-  pkgs',
-  modules',
+  my,
   ...
 }:
 {
   imports = [
-    modules'.sopsAgeKeys
-    modules'.fish
-    modules'.ghostty
-    modules'.claude-code
-    modules'.codex
+    my.modules.sopsAgeKeys
+    my.modules.fish
+    my.modules.ghostty
+    my.modules.claude-code
+    my.modules.codex
   ];
   xdg = {
     enable = true;
@@ -122,9 +121,9 @@
   };
 
   home.packages = with pkgs; [
-    pkgs'.serve
-    pkgs'.init
-    pkgs'.llm
+    my.pkgs.serve
+    my.pkgs.init
+    my.pkgs.llm
     coreutils
     gnused
     gawk

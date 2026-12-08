@@ -9,15 +9,14 @@
 # restic job its files, from those secrets.
 {
   pkgs,
-  inputs',
-  services',
+  my,
   ...
 }:
 let
   sshKeys = import "${pkgs.path}/nixos/tests/ssh-keys.nix" pkgs;
   # WordPress with test settings. Everything is named after the instance's
   # name, `wordpress`.
-  site = services'.wordpress.extendModules {
+  site = my.services.wordpress.extendModules {
     modules = [
       {
         domains = [ "example.test" ];
@@ -57,7 +56,7 @@ in
     {
       imports = [
         site.config.roles.backup-target
-        inputs'.sops-nix.modules.sops
+        my.inputs'.sops-nix.modules.sops
       ];
       sops = {
         defaultSopsFile = ./nodes/backup/secrets/default.yaml;

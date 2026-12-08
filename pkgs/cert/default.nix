@@ -1,11 +1,11 @@
 {
-  pkgs',
+  my,
   util-linux,
   openssl,
   cfssl,
   jq,
 }:
-pkgs'.writeShellScriptFile "cert" {
+my.pkgs.writeShellScriptFile "cert" {
   path = ./cert.sh;
   runtimeInputs = [
     util-linux

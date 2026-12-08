@@ -1,10 +1,10 @@
 {
-  inputs',
+  my,
   ...
 }:
 {
   imports = [
-    inputs'.nix-networkd.modules.nix-networkd
+    my.inputs'.nix-networkd.modules.nix-networkd
   ];
 
   networkd = {

@@ -8,14 +8,14 @@
   config,
   lib,
   pkgs,
-  nodes,
+  my,
   service,
   ...
 }:
 let
   cfg = service.config;
   user = "wordpress-${cfg.name}-backup";
-  targets = nodes.services.${service.name}.roles.backup-target.hosts;
+  targets = my.nodes.services.${service.name}.roles.backup-target.hosts;
   # A backup-target node's public key, from its files.
   publicKey =
     node:

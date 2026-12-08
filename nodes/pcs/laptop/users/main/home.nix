@@ -1,22 +1,20 @@
 {
   lib,
   pkgs,
-  pkgs',
-  modules',
-  nodes,
+  my,
   ...
 }:
 {
   imports = [
-    modules'.sopsAgeKeys
-    modules'.go
-    modules'.node
-    modules'.python
-    modules'.karabiner
-    modules'.emacs-macport
-    modules'.vscode
-    modules'.ghostty
-    modules'.antigravity-cli
+    my.modules.sopsAgeKeys
+    my.modules.go
+    my.modules.node
+    my.modules.python
+    my.modules.karabiner
+    my.modules.emacs-macport
+    my.modules.vscode
+    my.modules.ghostty
+    my.modules.antigravity-cli
   ];
   home.file = {
     ".hushlogin".text = "";
@@ -28,7 +26,7 @@
     settings = {
       "vm-nixos" = {
         HostName = "vm-nixos.local";
-        User = nodes.hosts.vm-nixos.users.main.name;
+        User = my.nodes.hosts.vm-nixos.users.main.name;
         IdentityFile = "~/.ssh/id_ed25519.pub";
         IdentitiesOnly = true;
       };
@@ -39,7 +37,7 @@
   };
 
   home.packages = with pkgs; [
-    pkgs'.dnsclear
+    my.pkgs.dnsclear
     mkalias
     tio
   ];

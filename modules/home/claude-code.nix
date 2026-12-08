@@ -1,11 +1,11 @@
 {
-  pkgs',
+  my,
   ...
 }:
 {
   programs.claude-code = {
     enable = true;
-    package = pkgs'.claude-code;
+    package = my.pkgs.claude-code;
   };
   programs.fish.functions.claude = {
     wraps = "claude";

@@ -1,7 +1,7 @@
-{ services', ... }:
+{ my, ... }:
 {
   imports = [
-    services'.wordpress-nbhwj.config.roles.backup-target
+    my.services.wordpress-nbhwj.config.roles.backup-target
   ];
   # What wordpress-nbhwj's backup-target role uses.
   sops.secrets = {

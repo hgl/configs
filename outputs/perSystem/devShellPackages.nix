@@ -1,3 +1,3 @@
-{ outputs', ... }: [
-  outputs'.packages.nixverse
+{ my, ... }: [
+  my.outputs'.packages.nixverse
 ]

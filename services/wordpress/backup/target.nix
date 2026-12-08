@@ -10,7 +10,7 @@
 {
   lib,
   pkgs,
-  nodes,
+  my,
   service,
   ...
 }:
@@ -18,7 +18,7 @@ let
   cfg = service.config;
   name = "wordpress-${cfg.name}";
   dir = "/var/backup/wordpress/${cfg.name}";
-  appNodes = lib.attrValues nodes.services.${service.name}.roles.app.hosts;
+  appNodes = lib.attrValues my.nodes.services.${service.name}.roles.app.hosts;
   appNode = lib.head appNodes;
   host = appNode.config.networking.fqdn;
   login = "${name}-backup@${host}";

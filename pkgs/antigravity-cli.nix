@@ -1,1 +1,1 @@
-{ inputs' }: inputs'.llm-agents.packages.antigravity-cli
+{ my }: my.inputs'.llm-agents.packages.antigravity-cli

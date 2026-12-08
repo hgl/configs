@@ -1,14 +1,14 @@
 {
   lib,
   config,
-  nodes,
+  my,
   ...
 }:
 {
   sops.secrets.tailscale-authkey = {
     # Copied into the store on its own, not as a path inside the repository.
     sopsFile = builtins.path {
-      path = "${nodes.current.privatePath}/vpn/tailscale/authkey";
+      path = "${my.nodes.current.privatePath}/vpn/tailscale/authkey";
       name = "tailscale-authkey";
     };
     format = "binary";
@@ -54,7 +54,7 @@
     # TODO: find out why using IPv6 here resulting in hanging DNS queries
     server =
       lib.mapAttrsToList (_: router: "//${router.config.networkd.interfaces.lan.ipv4 { hostId = 1; }}") (
-        lib.removeAttrs nodes.groups.routers.hosts [ nodes.current.name ]
+        lib.removeAttrs my.nodes.groups.routers.hosts [ my.nodes.current.name ]
       )
       ++ [ "/ts.net/100.100.100.100" ];
   };

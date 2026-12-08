@@ -1,11 +1,11 @@
 {
   pkgs,
-  pkgs',
+  my,
   ...
 }:
 {
   home.packages = [
-    pkgs'.emacs-macport
+    my.pkgs.emacs-macport
     pkgs.nerd-fonts.symbols-only
   ];
   # Linked file by file rather than as a single directory symlink, so

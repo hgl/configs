@@ -1,16 +1,15 @@
 {
   pkgs,
   osConfig,
-  modules',
-  nodes,
+  my,
   ...
 }:
 {
   imports = [
-    modules'.fish
-    modules'.claude-code
-    modules'.codex
-    modules'.lazygit
+    my.modules.fish
+    my.modules.claude-code
+    my.modules.codex
+    my.modules.lazygit
   ];
   xdg = {
     enable = true;
@@ -47,7 +46,7 @@
       };
       "laptop" = {
         hostname = "laptop.local";
-        user = nodes.hosts.laptop.users.main.name;
+        user = my.nodes.hosts.laptop.users.main.name;
       };
     };
   };
