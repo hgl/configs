@@ -20,4 +20,4 @@ $ nix run . node deploy routers servers
 
 ## Notes
 
-`nodes/common/ssh.nix` is probably the most interesting one. It's the central place to specify the public ssh keys all machines accept and their SSH options. This demonstrates Nixverse's cross-cutting ability.
+`nodes/ssh.nix` is probably the most interesting one. It's the central place to specify the public ssh keys all machines accept and their SSH options. This demonstrates Nixverse's cross-cutting ability.

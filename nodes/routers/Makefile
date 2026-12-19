@@ -2,19 +2,19 @@ define DefineRouter
   # $(1): node name
 
   nodes/$(1): ipsec \
-    private/nodes/routers/$(1)/vpn/ipsec/server.key \
-    private/nodes/routers/$(1)/vpn/ipsec/server.crt \
-    private/nodes/routers/$(1)/vpn/tailscale/authkey
+    private/nodes/routers/nodes/$(1)/vpn/ipsec/server.key \
+    private/nodes/routers/nodes/$(1)/vpn/ipsec/server.crt \
+    private/nodes/routers/nodes/$(1)/vpn/tailscale/authkey
 
-  private/nodes/routers/$(1)/vpn/ipsec/server.key: | private/nodes/routers/$(1)/vpn/ipsec
+  private/nodes/routers/nodes/$(1)/vpn/ipsec/server.key: | private/nodes/routers/nodes/$(1)/vpn/ipsec
 	openssl ecparam -genkey \
 		-name prime256v1 \
 		-noout \
 		-out $$@
 	nixverse secrets encrypt --node $(1) --in-place $$@
-  build/nodes/$(1)/vpn/ipsec/server.key: private/nodes/routers/$(1)/vpn/ipsec/server.key | build/nodes/$(1)/vpn/ipsec
+  build/nodes/$(1)/vpn/ipsec/server.key: private/nodes/routers/nodes/$(1)/vpn/ipsec/server.key | build/nodes/$(1)/vpn/ipsec
 	nixverse secrets decrypt --node $(1) --out $$@ $$<
-  private/nodes/routers/$(1)/vpn/ipsec/server.crt: build/nodes/$(1)/vpn/ipsec/server.key build/nodes/$(1)/vpn/server.domain build/vpn/ipsec/ca.key private/vpn/ipsec/ca.crt | private/nodes/routers/$(1)/vpn/ipsec
+  private/nodes/routers/nodes/$(1)/vpn/ipsec/server.crt: build/nodes/$(1)/vpn/ipsec/server.key build/nodes/$(1)/vpn/server.domain build/vpn/ipsec/ca.key private/vpn/ipsec/ca.crt | private/nodes/routers/nodes/$(1)/vpn/ipsec
 	domain=$$$$(< $$(word 2,$$^))
 	if [[ -e $$@ ]]; then
 		if key-cert-match $$< $$@; then
@@ -40,21 +40,21 @@ define DefineRouter
 		-days 3650 \
 		-batch \
 		-out $$@
-  build/nodes/$(1)/vpn/server.domain: nodes/routers/group.nix | build/nodes/$(1)/vpn
-	nixverse eval 'my.nodes.hosts.$(1).config.networking.fqdn' >$$@
+  build/nodes/$(1)/vpn/server.domain: nodes/routers/meta.nix | build/nodes/$(1)/vpn
+	nixverse eval 'my.nodes.$(1).config.networking.fqdn' >$$@
 
-  private/nodes/routers/$(1)/vpn/tailscale/authkey: private/nodes/routers/common/vpn/tailscale/authkey | private/nodes/routers/$(1)/vpn/tailscale
+  private/nodes/routers/nodes/$(1)/vpn/tailscale/authkey: private/nodes/routers/vpn/tailscale/authkey | private/nodes/routers/nodes/$(1)/vpn/tailscale
 	nixverse secrets decrypt $$< | nixverse secrets encrypt --node $(1) --out $$@ -
 
-  private/nodes/routers/$(1)/vpn/ipsec \
-  private/nodes/routers/$(1)/vpn/tailscale \
+  private/nodes/routers/nodes/$(1)/vpn/ipsec \
+  private/nodes/routers/nodes/$(1)/vpn/tailscale \
   build/nodes/$(1)/vpn/ipsec \
   build/nodes/$(1)/vpn:
 	mkdir -p $$@
 endef
 $(foreach node_name,$(group_routers_nodes),$(eval $(call DefineRouter,$(node_name))))
 
-private/nodes/routers/common/vpn/tailscale/authkey: FORCE | private/nodes/routers/common/vpn/tailscale
+private/nodes/routers/vpn/tailscale/authkey: FORCE | private/nodes/routers/vpn/tailscale
 	now=$$(date +%s)
 	if [[ -e $@ && -e $@.expiry ]]; then
 		expiry=$$(< $@.expiry)
@@ -72,5 +72,5 @@ private/nodes/routers/common/vpn/tailscale/authkey: FORCE | private/nodes/router
 		tailscale-authkey -reusable -preauth -tags tag:router $@
 	nixverse secrets encrypt --in-place $@
 
-private/nodes/routers/common/vpn/tailscale:
+private/nodes/routers/vpn/tailscale:
 	mkdir -p $@

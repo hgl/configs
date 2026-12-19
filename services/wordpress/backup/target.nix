@@ -11,14 +11,13 @@
   lib,
   pkgs,
   my,
-  service,
   ...
 }:
 let
-  cfg = service.config;
+  cfg = my.service.config;
   name = "wordpress-${cfg.name}";
   dir = "/var/backup/wordpress/${cfg.name}";
-  appNodes = lib.attrValues my.nodes.services.${service.name}.roles.app.hosts;
+  appNodes = lib.attrValues my.service.nodes.app;
   appNode = lib.head appNodes;
   host = appNode.config.networking.fqdn;
   login = "${name}-backup@${host}";
@@ -34,15 +33,15 @@ in
   assertions = [
     {
       assertion = lib.length appNodes == 1;
-      message = "Service ${service.name}: the backup-target role needs exactly one node playing the app role, but ${toString (lib.length appNodes)} do.";
+      message = "Service ${my.service.name}: the backup-target role needs exactly one node playing the app role, but ${toString (lib.length appNodes)} do.";
     }
     {
       assertion = cfg.backup.repositories != [ ];
-      message = "Service ${service.name}: the backup-target role needs a repository in `backup.repositories`.";
+      message = "Service ${my.service.name}: the backup-target role needs a repository in `backup.repositories`.";
     }
     {
       assertion = hostKey != null;
-      message = "Service ${service.name}: the app's node has no fs/etc/ssh/ssh_host_ed25519_key.pub, which the backup-target role needs to know its host key.";
+      message = "Service ${my.service.name}: the app's node has no fs/etc/ssh/ssh_host_ed25519_key.pub, which the backup-target role needs to know its host key.";
     }
   ];
 
@@ -61,7 +60,7 @@ in
   ];
 
   systemd.services."wordpress-backup@${cfg.name}" = {
-    description = "Copy the WordPress site ${service.name} from ${host} for backing up";
+    description = "Copy the WordPress site ${my.service.name} from ${host} for backing up";
     startAt = cfg.backup.startAt;
     path = [
       pkgs.openssh

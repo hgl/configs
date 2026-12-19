@@ -5,25 +5,24 @@
   lib,
   pkgs,
   my,
-  service,
   ...
 }:
 let
-  cfg = service.config;
-  name = "wordpress-${service.config.name}";
+  cfg = my.service.config;
+  name = "wordpress-${cfg.name}";
   group = config.users.users.${cfg.user}.group;
   # The names of the hosts playing each of the service's roles.
-  playing = role: lib.attrNames my.nodes.services.${service.name}.roles.${role}.hosts;
+  playing = role: lib.attrNames my.service.nodes.${role};
 in
 {
   assertions = [
     {
-      assertion = lib.elem my.nodes.current.name (playing "proxy");
-      message = "Service ${service.name}: the proxy role must run on the app's node, ${my.nodes.current.name}.";
+      assertion = lib.elem my.node.name (playing "proxy");
+      message = "Service ${my.service.name}: the proxy role must run on the app's node, ${my.node.name}.";
     }
     {
-      assertion = playing "db" == [ my.nodes.current.name ];
-      message = "Service ${service.name}: the db role must run on the app's node, ${my.nodes.current.name}, and on no other node.";
+      assertion = playing "db" == [ my.node.name ];
+      message = "Service ${my.service.name}: the db role must run on the app's node, ${my.node.name}, and on no other node.";
     }
   ];
 

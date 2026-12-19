@@ -3,26 +3,25 @@
 {
   lib,
   my,
-  service,
   ...
 }:
 let
-  cfg = service.config;
+  cfg = my.service.config;
   mainDomain = lib.head cfg.domains;
   # The names of the hosts playing each of the service's roles.
-  playing = role: lib.attrNames my.nodes.services.${service.name}.roles.${role}.hosts;
+  playing = role: lib.attrNames my.service.nodes.${role};
 in
 {
   assertions = [
     {
-      assertion = playing "app" == [ my.nodes.current.name ];
-      message = "Service ${service.name}: the app role must run on the proxy's node, ${my.nodes.current.name}, and on no other node.";
+      assertion = playing "app" == [ my.node.name ];
+      message = "Service ${my.service.name}: the app role must run on the proxy's node, ${my.node.name}, and on no other node.";
     }
   ];
 
   services.nginx = {
     enable = true;
-    virtualHosts."wordpress-${service.config.name}" = {
+    virtualHosts."wordpress-${cfg.name}" = {
       serverName = mainDomain;
       serverAliases = lib.drop 1 cfg.domains;
       forceSSL = true;

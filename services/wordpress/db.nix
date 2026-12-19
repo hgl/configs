@@ -1,7 +1,7 @@
 # The site's database, which only its user can use.
-{ service, ... }:
+{ my, ... }:
 let
-  cfg = service.config;
+  cfg = my.service.config;
 in
 {
   services.mysql = {

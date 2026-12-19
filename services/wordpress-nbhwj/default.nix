@@ -24,26 +24,26 @@ in
   ];
   backup.repositories = mapRepos (n: "repo${n}");
   roles.backup-target =
-    { config, service, ... }:
+    { config, my, ... }:
     let
       # A secret the node must define.
       required =
         attrs: name:
         attrs.${name}
-          or (throw "Service ${service.name}: the backup-target role needs the sops secret `${name}`, which the node must define.");
+          or (throw "Service ${my.service.name}: the backup-target role needs the sops secret `${name}`, which the node must define.");
       secret = required config.sops.secrets;
       placeholder = required config.sops.placeholder;
     in
     {
       services.restic.backups = genRepoAttrs (n: {
-        "wordpress-${service.config.name}-repo${n}" = {
+        "wordpress-${my.service.config.name}-repo${n}" = {
           repositoryFile = (secret "backupNbhwjRepo${n}").path;
           passwordFile = (secret "backupNbhwjRepo${n}Password").path;
-          environmentFile = config.sops.templates."${service.config.name}-repo${n}.env".path;
+          environmentFile = config.sops.templates."${my.service.config.name}-repo${n}.env".path;
         };
       });
       sops.templates = genRepoAttrs (n: {
-        "${service.config.name}-repo${n}.env".content = ''
+        "${my.service.config.name}-repo${n}.env".content = ''
           AWS_ACCESS_KEY_ID=${placeholder "backupNbhwjKeyID${n}"}
           AWS_SECRET_ACCESS_KEY=${placeholder "backupNbhwjKey${n}"}
         '';

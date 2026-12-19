@@ -9,13 +9,12 @@
   lib,
   pkgs,
   my,
-  service,
   ...
 }:
 let
-  cfg = service.config;
+  cfg = my.service.config;
   user = "wordpress-${cfg.name}-backup";
-  targets = my.nodes.services.${service.name}.roles.backup-target.hosts;
+  targets = my.service.nodes.backup-target;
   # A backup-target node's public key, from its files.
   publicKey =
     node:
@@ -26,7 +25,7 @@ let
       ];
     in
     if path == null then
-      throw "Service ${service.name}: node ${node.name} plays the backup-target role, but has no fs/root/.ssh/${cfg.backup.sshKey}.pub"
+      throw "Service ${my.service.name}: node ${node.name} plays the backup-target role, but has no fs/root/.ssh/${cfg.backup.sshKey}.pub"
     else
       lib.trim (builtins.readFile path);
   serve = pkgs.writeShellApplication {
