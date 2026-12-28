@@ -1,17 +1,13 @@
 # shellcheck shell=bash
 set -euo pipefail
 
-client=$1
-client_uuid=$(tr '[:lower:]' '[:upper:]' <"$2")
-ipsec_key=$3
-ipsec_crt=$4
-ipsec_ca_crt=$5
-clients_config=$6
-
-# shellcheck disable=SC2016
-IFS=, read -r display_name client_group < <(yq --raw-output --arg c "$client" '
-	first(to_entries[] | select(.value | has($c))) | "\(.value.[$c].vpnName),\(.key)"
-' "$clients_config")
+# mobileconfig UUID KEY CERT CA_CERT NAME SERVER...
+client_uuid=$(tr '[:lower:]' '[:upper:]' <"$1")
+ipsec_key=$2
+ipsec_crt=$3
+ipsec_ca_crt=$4
+display_name=$5
+shift 5
 
 ca_common_name=$(cert json '.subject.common_name' "$ipsec_ca_crt")
 client_common_name=$(cert json '.subject.common_name' "$ipsec_crt")
@@ -29,12 +25,6 @@ client_p12_data=$(
 		base64 --wrap 52 |
 		sed 's/^/			/'
 )
-server_addrs=$(nixverse eval 'lib.concatLines (lib.mapAttrsToList (_: node: node.config.networking.fqdn) my.nodes.routers.hosts)')
-if [[ $client_group = admins ]]; then
-	display_name=VPN
-else
-	server_addrs=$(head -n1 <<<"$server_addrs")
-fi
 cat <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -53,9 +43,9 @@ cat <<EOF
 	<key>PayloadContent</key>
 	<array>
 EOF
-while IFS=, read -r server_addr; do
+for server_addr; do
 	vpn_uuid=$(uuidgen | tr '[:lower:]' '[:upper:]')
-	if [[ $client_group = admins ]]; then
+	if (($# > 1)); then
 		vpn_name="IPsec $server_addr"
 	else
 		vpn_name=$display_name
@@ -146,7 +136,7 @@ while IFS=, read -r server_addr; do
 			</dict>
 		</dict>
 EOF
-done <<<"$server_addrs"
+done
 cat <<EOF
 		<dict>
 			<key>PayloadContent</key>

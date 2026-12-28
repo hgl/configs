@@ -8,7 +8,6 @@ let
 in
 {
   cert = my.pkgs.cert;
-  key-cert-match = my.pkgs.key-cert-match;
   llm = my.pkgs.llm;
   mobileconfig = my.pkgs.mobileconfig;
   nixverse = my.inputs'.nixverse.packages.nixverse;

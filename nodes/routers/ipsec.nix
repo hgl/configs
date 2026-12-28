@@ -8,6 +8,7 @@ let
   xfrmInterfaces = lib.filterAttrs (
     _: interface: interface.type == "xfrm"
   ) config.networkd.interfaces;
+  serverArtifact = my.artifacts."ipsec-server-${my.node.name}";
 in
 {
   services.strongswan-swanctl = {
@@ -66,31 +67,15 @@ in
     path = lib.mkForce [ ];
   };
 
-  # Each file is copied into the store on its own: a path inside the flake's
-  # source would make the system refer to the whole repository.
-  sops.secrets."ipsec-server.key" = {
-    sopsFile = builtins.path {
-      path = "${my.node.privatePath}/vpn/ipsec/server.key";
-      name = "ipsec-server.key";
-    };
-    format = "binary";
-  };
+  sops.secrets."ipsec-server.key" = serverArtifact.key.sopsSecret;
   environment.etc = {
     "swanctl/ecdsa/server.key".source = config.sops.secrets."ipsec-server.key".path;
-    "swanctl/x509/server.crt".source = builtins.path {
-      path = "${my.node.privatePath}/vpn/ipsec/server.crt";
-      name = "ipsec-server.crt";
-    };
-    "swanctl/x509ca/ca.crt".source = builtins.path {
-      path = "${my.privatePath}/vpn/ipsec/ca.crt";
-      name = "ipsec-ca.crt";
-    };
+    "swanctl/x509/server.crt".source = serverArtifact.cert.path;
+    "swanctl/x509ca/ca.crt".source = my.artifacts.ipsec-ca.cert.path;
   }
-  // lib.optionalAttrs (lib.pathExists "${my.privatePath}/vpn/ipsec/clients.crl") {
-    "swanctl/x509crl/clients.crl".source = builtins.path {
-      path = "${my.privatePath}/vpn/ipsec/clients.crl";
-      name = "ipsec-clients.crl";
-    };
+  # Only there if a client is disabled.
+  // lib.optionalAttrs (my.artifacts ? ipsec-crl) {
+    "swanctl/x509crl/clients.crl".source = my.artifacts.ipsec-crl.path;
   };
 
   networkd.interfaces.wan.nftables.chains.filter.input.filter = ''

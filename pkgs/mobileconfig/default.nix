@@ -3,9 +3,7 @@
   coreutils,
   util-linux,
   openssl,
-  yq,
   gnused,
-  nixverse,
 }:
 my.pkgs.writeShellScriptFile "mobileconfig" {
   path = ./mobileconfig.sh;
@@ -13,9 +11,7 @@ my.pkgs.writeShellScriptFile "mobileconfig" {
     coreutils
     util-linux
     openssl
-    yq
     gnused
-    nixverse
     my.pkgs.cert
   ];
 }

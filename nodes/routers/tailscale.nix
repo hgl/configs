@@ -5,14 +5,7 @@
   ...
 }:
 {
-  sops.secrets.tailscale-authkey = {
-    # Copied into the store on its own, not as a path inside the repository.
-    sopsFile = builtins.path {
-      path = "${my.node.privatePath}/vpn/tailscale/authkey";
-      name = "tailscale-authkey";
-    };
-    format = "binary";
-  };
+  sops.secrets.tailscale-authkey = my.artifacts.tailscale-authkey.key.sopsSecret;
   services.tailscale = {
     enable = true;
     interfaceName = "tailscale";
