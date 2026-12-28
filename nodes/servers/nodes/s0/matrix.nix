@@ -11,7 +11,7 @@ let
 in
 {
   sops = {
-    secrets."matrix/registrationSharedSecret" = { };
+    secrets."matrix/registrationSharedSecret" = my.artifacts.matrix-registration.secret.sopsSecret;
     templates."matrix/registrationSharedSecret" = {
       owner = "matrix-synapse";
       content = ''

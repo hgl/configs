@@ -3,7 +3,6 @@
 {
   mkArtifact,
   sops,
-  yq,
   my,
 }:
 mkArtifact {
@@ -14,14 +13,12 @@ mkArtifact {
   };
   nativeBuildInputs = [
     sops
-    yq
     my.pkgs.tailscale-utils
   ];
   buildCommand = ''
-    IFS=, read -r TS_API_CLIENT_ID TS_API_CLIENT_SECRET < <(
-      sops decrypt ${../private/vpn/tailscale.yaml} |
-        yq --raw-output '"\(.oauth_id),\(.oauth_secret)"'
-    )
+    secrets=${../private/secrets.yaml}
+    TS_API_CLIENT_ID=$(sops decrypt --extract '["tailscale"]["oauthId"]' $secrets)
+    TS_API_CLIENT_SECRET=$(sops decrypt --extract '["tailscale"]["oauthSecret"]' $secrets)
     export TS_API_CLIENT_ID TS_API_CLIENT_SECRET
     tailscale-authkey -reusable -preauth -tags tag:router $key
     mv $key.expiry $expiry
