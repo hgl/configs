@@ -41,6 +41,8 @@
   # on macOS. SSH itself is a runtime pref: `sudo tailscale set --ssh`.
   services.tailscale.enable = true;
 
+  programs._1password.enable = true;
+
   services.postgresql = {
     enable = true;
     package = pkgs.postgresql_18_jit;
