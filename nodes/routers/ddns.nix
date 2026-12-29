@@ -6,10 +6,13 @@
 {
   sops.secrets.ddnsCloudflareToken = { };
 
-  # Only the timer runs ddclient. A switch that restarts nscd would otherwise
-  # also start ddclient while nscd is down, and without nscd its pre-start
-  # can't resolve the dynamic user it runs as.
-  systemd.services.ddclient.wantedBy = lib.mkForce [ ];
+  # Its pre-start resolves the dynamic user it runs as, which needs nscd. If a
+  # switch has stopped nscd, skip this run. Wanting nscd instead could start the
+  # old one again, which the switch would then leave running.
+  systemd.services.ddclient = {
+    after = [ "nscd.service" ];
+    serviceConfig.ExecCondition = "${lib.getExe' config.systemd.package "systemctl"} is-active --quiet nscd.service";
+  };
 
   services.ddclient = {
     enable = true;
