@@ -28,7 +28,7 @@ in
       enableACME = true;
       extraConfig = ''
         add_header Strict-Transport-Security "max-age=63072000" always;
-        add_header Alt-Svc 'h3=":$server_port"; ma=2592000';
+        add_header Alt-Svc 'h3=":443"; ma=2592000';
         if ($server_name != ${mainDomain}) {
           return 301 https://${mainDomain}$request_uri;
         }

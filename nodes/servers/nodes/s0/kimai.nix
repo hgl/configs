@@ -8,5 +8,8 @@
     serverName = "kimai.${config.networking.domain}";
     forceSSL = true;
     enableACME = true;
+    extraConfig = ''
+      add_header Alt-Svc 'h3=":443"; ma=2592000';
+    '';
   };
 }
