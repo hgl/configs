@@ -1,5 +1,7 @@
 { config, ... }:
 {
+  # Looks up the hosts main proxies while nginx runs.
+  services.nginx.resolver.addresses = [ "127.0.0.53" ];
   services.nginx.virtualHosts.main = {
     serverName = config.networking.domain;
     root = "/srv/www/main";

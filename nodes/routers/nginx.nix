@@ -27,6 +27,7 @@
     ];
     commonHttpConfig = ''
       map $server_port $https_port {
+        default "";
         3 2;
         80 443;
       }

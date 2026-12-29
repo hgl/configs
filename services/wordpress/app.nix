@@ -106,6 +106,7 @@ in
             }
 
             add_header Vary Accept;
+            add_header_inherit merge;
           '';
         };
       };
