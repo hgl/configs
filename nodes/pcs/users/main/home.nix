@@ -152,7 +152,6 @@
     shfmt
     shellcheck
 
-    remake # debug make
     dive # debug docker image
 
     llama-cpp
@@ -170,7 +169,6 @@
     ncurses
 
     android-tools
-    oci-cli
     weechat
     mozjpeg
   ];
