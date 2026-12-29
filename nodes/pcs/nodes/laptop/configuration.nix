@@ -29,6 +29,12 @@
       }
     ];
   };
+  # To reach the builder, since macOS's own SSH doesn't support its
+  # post-quantum host key.
+  launchd.daemons.nix-daemon.path = [
+    pkgs.openssh
+    "/usr/bin:/bin:/usr/sbin:/sbin"
+  ];
   nixpkgs.config.allowUnfree = true;
 
   security.pam.services.sudo_local = {

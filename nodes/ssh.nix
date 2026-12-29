@@ -19,6 +19,14 @@ let
     ${lib.concatStringsSep "\n" hglKeys}
     EOF
   '';
+  # Each NixOS host's names, as SSH connects to it.
+  hostNames = {
+    r0 = [ my.nodes.r0.config.networking.fqdn ];
+    r1 = [ my.nodes.r1.config.networking.fqdn ];
+    s0 = [ my.nodes.s0.config.networking.fqdn ];
+    s1 = [ my.nodes.s1.config.networking.fqdn ];
+    vm-nixos = [ "vm-nixos.local" ];
+  };
 in
 lib.mkMerge (
   lib.optional
@@ -39,7 +47,19 @@ lib.mkMerge (
 
     services.openssh = {
       enable = true;
+      # Only post-quantum algorithms, for the host key and the encryption.
+      hostKeys = [
+        {
+          type = "mldsa44-ed25519";
+          path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
+        }
+      ];
       settings = {
+        KexAlgorithms = [
+          "mlkem768x25519-sha256"
+          "sntrup761x25519-sha512"
+          "sntrup761x25519-sha512@openssh.com"
+        ];
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = false;
       };
@@ -72,4 +92,14 @@ lib.mkMerge (
   ++ lib.optional (my.node.groups ? routers) {
     services.nginx.virtualHosts.host.locations."= /keys".alias = keysScript;
   }
+  ++ [
+    {
+      programs.ssh.knownHosts = lib.mapAttrs (name: hostNames: {
+        inherit hostNames;
+        publicKeyFile = "${
+          my.artifacts.ssh-host-key.hosts.${name}.pubkey.path
+        }/etc/ssh/ssh_host_mldsa44_ed25519_key.pub";
+      }) hostNames;
+    }
+  ]
 )

@@ -1,12 +1,11 @@
 # The site is backed up: a backup-target machine copies its files and database
 # through the app's read-only backup login, and backs the copy up with restic.
 #
-# The machines' files are in nodes/<machine>, as a host's are: the snakeoil
-# SSH keys of nixpkgs' tests, as the server's host key and the backup
-# machine's login key, and the backup machine's secrets, which sops-nix
-# decrypts with the test's own age key, nodes/backup/age-keys.txt. As a
+# The backup machine's secrets are in nodes/backup, as a host's are, which
+# sops-nix decrypts with the test's own age key, nodes/backup/age-keys.txt. As a
 # service using WordPress would, the backup machine gives the repository's
-# restic job its files, from those secrets.
+# restic job its files, from those secrets, and the copying its login key. That
+# and the server's host key are the snakeoil SSH key of nixpkgs' tests.
 {
   pkgs,
   my,
@@ -21,7 +20,6 @@ let
       {
         domains = [ "example.test" ];
         backup = {
-          sshKey = "id_test";
           repositories = [ "local" ];
         };
       }
@@ -49,6 +47,9 @@ in
       source = sshKeys.snakeOilEd25519PrivateKey;
       mode = "0600";
     };
+    users.users.wordpress-wordpress-backup.openssh.authorizedKeys.keys = [
+      sshKeys.snakeOilEd25519PublicKey
+    ];
   };
 
   nodes.backup =
@@ -70,6 +71,10 @@ in
           TEST_VAR=${config.sops.placeholder.testEnv}
         '';
       };
+      programs.ssh.knownHosts."server.test".publicKey = sshKeys.snakeOilEd25519PublicKey;
+      systemd.services."wordpress-backup@wordpress".serviceConfig.LoadCredential = [
+        "ssh-key:${sshKeys.snakeOilEd25519PrivateKey}"
+      ];
       services.restic.backups.wordpress-wordpress-local = {
         repositoryFile = config.sops.secrets.testRepo.path;
         passwordFile = config.sops.secrets.testPassword.path;

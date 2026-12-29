@@ -5,6 +5,12 @@
     # ./gui-greetd.nix
     # ./gui-hyprland.nix
   ];
+  # It has no sops-nix secrets, but its files include some.
+  system.extraDependencies = [
+    my.artifacts.age-key
+    my.artifacts.ssh-host-key
+  ];
+
   boot = {
     loader = {
       timeout = 0;

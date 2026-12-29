@@ -46,15 +46,6 @@ in
         default = "*-*-* 05:00:00";
         description = "When the backup-target nodes back the site up, as a systemd calendar event.";
       };
-      sshKey = lib.mkOption {
-        type = types.nonEmptyStr;
-        default = "id_${config.name}";
-        description = ''
-          The SSH key in /root/.ssh with which a backup-target node logs in to
-          the app's node. Its public key is the node's
-          fs/root/.ssh/<key>.pub.
-        '';
-      };
       repositories = lib.mkOption {
         type = types.listOf types.nonEmptyStr;
         default = [ ];

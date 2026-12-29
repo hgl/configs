@@ -4,9 +4,15 @@
 # backs that copy up with restic to each repository in `backup.repositories`.
 #
 # Each repository is a restic job, services.restic.backups.wordpress-<name>-<repo>,
-# like wordpress-blog-offsite. Whoever uses the service gives each job its
-# repositoryFile and passwordFile, and environmentFile if it needs one, since
-# where their secrets come from is up to them.
+# like wordpress-blog-offsite.
+#
+# Where the secrets come from is up to whoever uses the service, which gives:
+#
+#   - each restic job its repositoryFile and passwordFile, and environmentFile
+#     if it needs one
+#   - wordpress-backup@<name>.service, which does the copying, the SSH key it
+#     logs in with, as the credential ssh-key
+#   - this node the app's node's SSH host key, in programs.ssh.knownHosts
 {
   lib,
   pkgs,
@@ -21,12 +27,7 @@ let
   appNode = lib.head appNodes;
   host = appNode.config.networking.fqdn;
   login = "${name}-backup@${host}";
-  ssh = "ssh -i /root/.ssh/${cfg.backup.sshKey} -o BatchMode=yes";
-  # The app's node's host key, from its files, so that this node knows it.
-  hostKey = lib.findFirst builtins.pathExists null [
-    "${appNode.privatePath}/fs/etc/ssh/ssh_host_ed25519_key.pub"
-    "${appNode.path}/fs/etc/ssh/ssh_host_ed25519_key.pub"
-  ];
+  ssh = "ssh -i $CREDENTIALS_DIRECTORY/ssh-key -o BatchMode=yes";
   job = repo: "${name}-${repo}";
 in
 {
@@ -39,19 +40,7 @@ in
       assertion = cfg.backup.repositories != [ ];
       message = "Service ${my.service.name}: the backup-target role needs a repository in `backup.repositories`.";
     }
-    {
-      assertion = hostKey != null;
-      message = "Service ${my.service.name}: the app's node has no fs/etc/ssh/ssh_host_ed25519_key.pub, which the backup-target role needs to know its host key.";
-    }
   ];
-
-  # Copied into the store on its own, not as a path inside the repository.
-  programs.ssh.knownHosts.${host}.publicKeyFile = lib.mkIf (hostKey != null) (
-    builtins.path {
-      path = hostKey;
-      name = "${appNode.name}-ssh-host-key.pub";
-    }
-  );
 
   systemd.tmpfiles.rules = [
     "d /var/backup 0755 root root -"
@@ -70,7 +59,7 @@ in
     onSuccess = map (repo: "restic-backups-${job repo}.service") cfg.backup.repositories;
     serviceConfig.Type = "oneshot";
     script = ''
-      rsync --archive --delete --numeric-ids --rsh ${lib.escapeShellArg ssh} \
+      rsync --archive --delete --numeric-ids --rsh "${ssh}" \
         ${login}: ${dir}/files/
       ${ssh} ${login} dump >${dir}/db.sql.tmp
       mv ${dir}/db.sql.tmp ${dir}/db.sql

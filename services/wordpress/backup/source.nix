@@ -1,7 +1,8 @@
 # The site's side of its backup, once a node plays the backup-target role: a
 # user that can only read the site, which those nodes log in as. Its login
 # only streams the database dump, or serves the site's files to rsync
-# read-only.
+# read-only. Whoever uses the service authorizes the SSH keys that can log in
+# as it, wordpress-<name>-backup.
 #
 # Dumping the database needs the db role on this node, which app.nix asserts.
 {
@@ -14,20 +15,6 @@
 let
   cfg = my.service.config;
   user = "wordpress-${cfg.name}-backup";
-  targets = my.service.nodes.backup-target;
-  # A backup-target node's public key, from its files.
-  publicKey =
-    node:
-    let
-      path = lib.findFirst builtins.pathExists null [
-        "${node.privatePath}/fs/root/.ssh/${cfg.backup.sshKey}.pub"
-        "${node.path}/fs/root/.ssh/${cfg.backup.sshKey}.pub"
-      ];
-    in
-    if path == null then
-      throw "Service ${my.service.name}: node ${node.name} plays the backup-target role, but has no fs/root/.ssh/${cfg.backup.sshKey}.pub"
-    else
-      lib.trim (builtins.readFile path);
   serve = pkgs.writeShellApplication {
     name = "${user}-serve";
     runtimeInputs = [
@@ -50,18 +37,20 @@ let
     '';
   };
 in
-lib.mkIf (targets != { }) {
+lib.mkIf (my.service.nodes.backup-target != { }) {
   users.groups.${user} = { };
   users.users.${user} = {
     isSystemUser = true;
     group = user;
     # sshd runs the forced command through the user's shell.
     shell = pkgs.bash;
-    openssh.authorizedKeys.keys = lib.mapAttrsToList (_: node: "restrict ${publicKey node}") targets;
   };
   services.openssh.extraConfig = ''
     Match User ${user}
       ForceCommand ${lib.getExe serve}
+      DisableForwarding yes
+      PermitTTY no
+      PermitUserRC no
   '';
 
   # Reading the site's files, including the ones created later.

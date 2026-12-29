@@ -20,7 +20,7 @@ lib.mapAttrs (
   in
   mkArtifact {
     name = "mobileprofile-${name}";
-    outputs.mobileconfig = "local";
+    outputs.mobileconfig = "build";
     nativeBuildInputs = [ my.pkgs.mobileconfig ];
     # Admins can connect to every router.
     buildCommand = ''

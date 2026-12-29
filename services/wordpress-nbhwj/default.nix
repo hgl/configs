@@ -23,6 +23,14 @@ in
     "www.nbhwj.com"
   ];
   backup.repositories = mapRepos (n: "repo${n}");
+  # The backup-target nodes' login, whose key is an artifact.
+  roles.app =
+    { my, ... }:
+    {
+      users.users."wordpress-${my.service.config.name}-backup".openssh.authorizedKeys.keyFiles = [
+        my.artifacts.wordpress-nbhwj-backup-key.pubkey.path
+      ];
+    };
   roles.backup-target =
     { config, my, ... }:
     let
@@ -35,6 +43,10 @@ in
       placeholder = required config.sops.placeholder;
     in
     {
+      sops.secrets.backupNbhwjSSHKey = my.artifacts.wordpress-nbhwj-backup-key.key.sopsSecret;
+      systemd.services."wordpress-backup@${my.service.config.name}".serviceConfig.LoadCredential = [
+        "ssh-key:${config.sops.secrets.backupNbhwjSSHKey.path}"
+      ];
       services.restic.backups = genRepoAttrs (n: {
         "wordpress-${my.service.config.name}-repo${n}" = {
           repositoryFile = (secret "backupNbhwjRepo${n}").path;
