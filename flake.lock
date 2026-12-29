@@ -371,11 +371,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798493849,
-        "narHash": "sha256-OinGJp6SBXDde/KjXiCRVLw7uuV3sGw8l3s7Ylxcieg=",
+        "lastModified": 1798550154,
+        "narHash": "sha256-O55qlZHJ9L8cdMBkuPxAWDlTuNVzkHFabDxazweGdPE=",
         "owner": "hgl",
         "repo": "nixverse",
-        "rev": "1adb443f217fc6e61dde2474f8d20e8349bb6d65",
+        "rev": "6355cefbfe297f0577ff300e03c7fc8495a06d55",
         "type": "github"
       },
       "original": {
