@@ -95,6 +95,9 @@
     };
   };
 
+  # Where Claude Code and Codex install themselves
+  home.sessionPath = [ "$HOME/.local/bin" ];
+
   home.packages = with pkgs; [
     nil
     awscli2

@@ -119,6 +119,9 @@
     enable = false;
   };
 
+  # Where Claude Code, Codex and Antigravity install themselves
+  home.sessionPath = [ "$HOME/.local/bin" ];
+
   home.packages = with pkgs; [
     my.pkgs.serve
     my.pkgs.init

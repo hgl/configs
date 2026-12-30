@@ -54,6 +54,8 @@
     };
   };
   programs.fish.enable = true;
+  # Runs Claude Code, which is built for other distributions
+  programs.nix-ld.enable = true;
 
   services.openssh.settings.AcceptEnv = [
     "COLORTERM"
