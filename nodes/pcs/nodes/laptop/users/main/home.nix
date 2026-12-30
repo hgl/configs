@@ -29,10 +29,10 @@
         IdentityFile = "~/.ssh/id_hgl_legacy.pub";
         IdentitiesOnly = true;
       };
-      # The routers are slow to reach from outside China, but not from s1.
-      "Match originalhost r0,r0.hgl.im,r1,r1.hgl.im exec \"test $(date +%%z) != +0800 && /usr/bin/nc -z -G 2 s1.hgl.im 22 2>/dev/null\"" =
+      # The routers are slow to reach from outside China, but not from suk.
+      "Match originalhost rcn,rcn.hgl.im,rcn-cx,rcn-cx.hgl.im exec \"test $(date +%%z) != +0800 && /usr/bin/nc -z -G 2 suk.hgl.im 22 2>/dev/null\"" =
         {
-          ProxyJump = "s1.hgl.im";
+          ProxyJump = "suk.hgl.im";
         };
     };
   };

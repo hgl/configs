@@ -1,9 +1,9 @@
 { my, ... }: {
   x86_64-linux = {
-    dnsmasq = my.nodes.r0.pkgs.dnsmasq;
-    nftables = my.nodes.r0.pkgs.nftables;
-    nginx = my.nodes.s0.config.services.nginx.package;
-    strongswan = my.nodes.r0.config.services.strongswan-swanctl.package;
+    dnsmasq = my.nodes.rcn.pkgs.dnsmasq;
+    nftables = my.nodes.rcn.pkgs.nftables;
+    nginx = my.nodes.sus.config.services.nginx.package;
+    strongswan = my.nodes.rcn.config.services.strongswan-swanctl.package;
   };
   aarch64-linux = {
     codex = my.nodes.vm-nixos.config.home-manager.users.hgl.programs.codex.package;

@@ -23,10 +23,10 @@ let
   '';
   # Each NixOS host's names, as SSH connects to it.
   hostNames = {
-    r0 = [ my.nodes.r0.config.networking.fqdn ];
-    r1 = [ my.nodes.r1.config.networking.fqdn ];
-    s0 = [ my.nodes.s0.config.networking.fqdn ];
-    s1 = [ my.nodes.s1.config.networking.fqdn ];
+    rcn = [ my.nodes.rcn.config.networking.fqdn ];
+    rcn-cx = [ my.nodes.rcn-cx.config.networking.fqdn ];
+    sus = [ my.nodes.sus.config.networking.fqdn ];
+    suk = [ my.nodes.suk.config.networking.fqdn ];
     vm-nixos = [ "vm-nixos.local" ];
   };
 in
@@ -85,7 +85,7 @@ lib.mkMerge (
   ++ lib.optional (my.node.groups ? servers) {
     services.nginx.virtualHosts.host.locations."= /keys".alias = keysScript;
   }
-  ++ lib.optional (my.node.name == "s0") {
+  ++ lib.optional (my.node.name == "sus") {
     services.nginx.virtualHosts.main.locations."= /keys".alias = keysScript;
   }
   ++ lib.optional (my.node.groups ? routers) {
