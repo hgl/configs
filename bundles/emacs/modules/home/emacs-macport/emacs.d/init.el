@@ -291,6 +291,4 @@
   :commands (elisp-autofmt-mode elisp-autofmt-buffer)
   :hook (emacs-lisp-mode . elisp-autofmt-mode))
 
-(use-package gterm
-  :custom
-  (gterm-shell (getenv "SHELL")))
+(use-package ghostel)

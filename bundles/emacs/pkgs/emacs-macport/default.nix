@@ -16,9 +16,6 @@ let
     epkgs:
     let
       hel = epkgs.callPackage ./hel.nix { };
-      emacs-libgterm = epkgs.callPackage ./emacs-libgterm {
-        inherit emacs;
-      };
       elisp-autofmt = epkgs.elisp-autofmt.overrideAttrs (
         finalAttrs: previousAttrs: {
           postInstall = ''
@@ -51,7 +48,7 @@ let
       doom-themes
       doom-modeline
       elisp-autofmt
-      emacs-libgterm
+      ghostel
     ]
   );
 in
