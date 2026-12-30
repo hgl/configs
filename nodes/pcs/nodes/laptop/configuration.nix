@@ -18,23 +18,27 @@
       extra-substituters = [ "https://hgl.cachix.org" ];
       extra-trusted-public-keys = [ "hgl.cachix.org-1:niFEnN9pxxWAvFsgbxCw9YaCdEfrDUV8wgWfS1HpK0M=" ];
     };
-    distributedBuilds = true;
-    buildMachines = [
-      {
-        hostName = "vm-nixos.local";
-        systems = [
-          "x86_64-linux"
-          "aarch64-linux"
-        ];
-      }
-    ];
+    linux-builder = {
+      enable = true;
+      package = pkgs.darwin.linux-builder-vz;
+      systems = [
+        "aarch64-linux"
+        "x86_64-linux"
+      ];
+      # No kvm, which needs an M3.
+      supportedFeatures = [
+        "benchmark"
+        "big-parallel"
+      ];
+      config.virtualisation = {
+        cores = 8;
+        darwin-builder = {
+          memorySize = 8 * 1024;
+          diskSize = 100 * 1024;
+        };
+      };
+    };
   };
-  # To reach the builder, since macOS's own SSH doesn't support its
-  # post-quantum host key.
-  launchd.daemons.nix-daemon.path = [
-    pkgs.openssh
-    "/usr/bin:/bin:/usr/sbin:/sbin"
-  ];
   nixpkgs.config.allowUnfree = true;
 
   security.pam.services.sudo_local = {

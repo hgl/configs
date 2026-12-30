@@ -9,7 +9,6 @@ let
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICezYVapRivfpiaxOFG09uty365vyGDqXSGfFKvB54yG hgl"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDrXT3k9ISbCa/VRCjQynAegfMQ5KhNIeh2WmC3C876u hgl-phone"
   ];
-  builderKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMFTNE97QDW/v8PgMZoZz7kalVJUKVyI7eypqJuUrkos root";
 
   # Make nixos installer accept ssh keys by running
   # curl -L <domain> | sudo sh
@@ -76,11 +75,6 @@ lib.mkMerge (
         PasswordAuthentication no
         KbdInteractiveAuthentication no
       '';
-    };
-  }
-  ++ lib.optional (my.node.name == "vm-nixos") {
-    users.users.root = {
-      openssh.authorizedKeys.keys = [ builderKey ];
     };
   }
   ++ lib.optional (my.node.groups ? servers) {
