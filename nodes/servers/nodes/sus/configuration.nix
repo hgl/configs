@@ -11,7 +11,6 @@
     my.services.wordpress-nbhwj.config.roles.app
     my.services.wordpress-nbhwj.config.roles.db
     ./matrix.nix
-    ./kimai.nix
   ];
   boot.loader.grub.enable = true;
 
