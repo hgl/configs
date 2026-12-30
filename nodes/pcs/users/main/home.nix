@@ -15,7 +15,7 @@
     enable = true;
   };
 
-  home.file.".ssh/id_hgl.pub".text =
+  home.file.".ssh/id_hgl_legacy.pub".text =
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICezYVapRivfpiaxOFG09uty365vyGDqXSGfFKvB54yG";
   home.activation.sshSessionsDir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run mkdir -p -m 700 "$HOME/.ssh/sessions"
@@ -52,7 +52,7 @@
       init.defaultBranch = "main";
       user = {
         name = "Glen Huang";
-        signingkey = "~/.ssh/id_ed25519.pub";
+        signingkey = "~/.ssh/id_hgl_legacy.pub";
       };
       push.autoSetupRemote = true;
     };

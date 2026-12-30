@@ -15,18 +15,18 @@
     my.modules.ghostty
     my.modules.antigravity-cli
   ];
-  home.file = {
-    ".hushlogin".text = "";
-    ".ssh/id_ed25519.pub".text =
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICezYVapRivfpiaxOFG09uty365vyGDqXSGfFKvB54yG";
-  };
+  home.file.".hushlogin".text = "";
 
   programs.ssh = {
     settings = {
       "vm-nixos" = {
         HostName = "vm-nixos.local";
         User = my.nodes.vm-nixos.meta.users.main.name;
-        IdentityFile = "~/.ssh/id_ed25519.pub";
+      };
+      # GitHub doesn't support post-quantum keys.
+      "github.com" = {
+        IdentityAgent = lib.toJSON "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock";
+        IdentityFile = "~/.ssh/id_hgl_legacy.pub";
         IdentitiesOnly = true;
       };
       # The routers are slow to reach from outside China, but not from s1.
@@ -34,9 +34,6 @@
         {
           ProxyJump = "s1.hgl.im";
         };
-      "*" = {
-        IdentityAgent = lib.toJSON "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock";
-      };
     };
   };
 
