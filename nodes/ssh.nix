@@ -27,13 +27,11 @@ let
     rcn-cx = [ my.nodes.rcn-cx.config.networking.fqdn ];
     sus = [ my.nodes.sus.config.networking.fqdn ];
     suk = [ my.nodes.suk.config.networking.fqdn ];
-    vm-nixos = [ "vm-nixos.local" ];
   };
 in
 lib.mkMerge (
   lib.optional
     (lib.elem my.node.name [
-      "vm-nixos"
       "laptop"
       "laptop2"
     ])

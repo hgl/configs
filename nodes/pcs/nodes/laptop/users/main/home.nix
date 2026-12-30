@@ -19,10 +19,6 @@
 
   programs.ssh = {
     settings = {
-      "vm-nixos" = {
-        HostName = "vm-nixos.local";
-        User = my.nodes.vm-nixos.meta.users.main.name;
-      };
       # GitHub doesn't support post-quantum keys.
       "github.com" = {
         IdentityAgent = lib.toJSON "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock";

@@ -43,7 +43,6 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "remote.SSH.remotePlatform": {
-    "vm-nixos": "linux",
     "laptop2": "linux"
   },
   "breadcrumbs.enabled": false,
