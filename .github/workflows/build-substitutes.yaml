@@ -50,12 +50,6 @@ jobs:
                   p1 = true;
                   p2 = true;
                 };
-                # Shell scripts, which build faster than they download
-                trivialAttrs = [
-                  "cert"
-                  "llm"
-                  "mobileconfig"
-                ];
                 freeDiskAttrs = {
                   "x86_64-linux.p0" = true;
                 };
@@ -71,7 +65,7 @@ jobs:
                       inherit attr runner system;
                       free_disk = freeDiskAttrs."${system}.${attr}" or false;
                       quiet = quietAttrs.${attr} or false;
-                    }) (builtins.attrNames (removeAttrs packages.${system} trivialAttrs))
+                    }) (builtins.attrNames packages.${system})
                 ) (builtins.attrNames packages);
               in
               { include = packageJobs; }'
