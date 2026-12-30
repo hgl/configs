@@ -6,7 +6,6 @@
 }:
 {
   imports = [
-    my.modules.sopsAgeKeys
     my.modules.fish
     my.modules.ghostty
     my.modules.claude-code

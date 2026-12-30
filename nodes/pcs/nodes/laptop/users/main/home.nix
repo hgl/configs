@@ -6,7 +6,6 @@
 }:
 {
   imports = [
-    my.modules.sopsAgeKeys
     my.modules.go
     my.modules.node
     my.modules.python
