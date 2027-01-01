@@ -17,8 +17,11 @@ in
   services.resolved.enable = false;
   services.dnsmasq = {
     enable = true;
+    # The upstream DNS chain uses the host resolvers. Avoid a loop back here.
+    resolveLocalQueries = lib.mkDefault false;
     settings = {
-      bind-interfaces = true;
+      # Follow addresses added or withdrawn by DHCPv6 prefix delegation.
+      bind-dynamic = true;
       dhcp-authoritative = true;
       no-resolv = true;
       resolv-file = false;
