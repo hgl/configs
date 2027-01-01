@@ -9,8 +9,12 @@
   # Its pre-start resolves the dynamic user it runs as, which needs nscd. If a
   # switch has stopped nscd, skip this run. Wanting nscd instead could start the
   # old one again, which the switch would then leave running.
+  # resolvconf restarts nscd, so let it finish first.
   systemd.services.ddclient = {
-    after = [ "nscd.service" ];
+    after = [
+      "nscd.service"
+      "resolvconf.service"
+    ];
     serviceConfig.ExecCondition = "${lib.getExe' config.systemd.package "systemctl"} is-active --quiet nscd.service";
   };
 
