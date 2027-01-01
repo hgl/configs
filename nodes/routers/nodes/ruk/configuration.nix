@@ -6,7 +6,9 @@
   # The Host header alone must never grant WAN clients access to AdGuard.
   # Use the private LAN address even when the LAN has a delegated prefix.
   services.dnsmasq.settings.host-record = [
-    "adguard,${config.networkd.interfaces.lan.ipv4 { hostId = 1; }}"
+    "adguard,adguard.${config.networking.hostName}.internal,${
+      config.networkd.interfaces.lan.ipv4 { hostId = 1; }
+    }"
   ];
   services.nginx.virtualHosts.ad.extraConfig = ''
     allow ${config.networkd.ipv4Prefix};

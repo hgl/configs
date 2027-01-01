@@ -5,19 +5,14 @@
   ...
 }:
 let
-  # The names without a dot that a router's dnsmasq can answer by itself.
-  localNames =
-    config:
-    let
-      inherit (config.services.dnsmasq) settings;
-    in
-    lib.filter (name: !lib.hasInfix "." name) (
-      lib.unique (
-        map (record: lib.head (lib.splitString "," record)) (
-          settings.interface-name ++ settings.dhcp-host ++ settings.host-record or [ ]
-        )
-      )
-    );
+  inherit (config.networking) hostName;
+  inherit (config.networkd.interfaces) lan;
+  otherRouters = lib.removeAttrs my.nodes.routers.hosts [ my.node.name ];
+  # Each router answers for its own domain, like nas.rcn.internal. The domain
+  # says which router knows a name, so questions are never forwarded in a loop.
+  siteDomain = hostName: "${hostName}.internal";
+  # What devices try after a name without a dot, their own site first.
+  searchDomains = lib.concatMapStringsSep "," siteDomain ([ hostName ] ++ lib.attrNames otherRouters);
 in
 {
   sops.secrets.tailscale-authkey = my.artifacts.tailscale-authkey.key.sopsSecret;
@@ -60,20 +55,34 @@ in
     # ignores them unless the interface is listed.
     interface = [ config.services.tailscale.interfaceName ];
     no-dhcp-interface = [ config.services.tailscale.interfaceName ];
+    # Only for the LAN, so guests aren't listed.
+    domain = "${siteDomain hostName},${
+      lan.ipv4 {
+        hostId = 0;
+        prefixLength = 24;
+      }
+    }";
+    dhcp-option = [
+      "tag:${lan.name},option:domain-search,${searchDomains}"
+      "tag:${lan.name},option6:domain-search,${searchDomains}"
+    ];
+    # Devices try the search domains first, so without these the router's own
+    # names would have to wait for the other sites to answer.
+    interface-name = map (name: "${name}.${siteDomain hostName},${lan.name}") (
+      [ hostName ] ++ config.networkd.hostNameAliases
+    );
     # insecure, but is required for local resolver to work
     # for site-to-site tailscale
     stop-dns-rebind = false;
     # TODO: find out why using IPv6 here resulting in hanging DNS queries
     server =
       lib.mapAttrsToList (
-        _: router:
-        "/${lib.concatStringsSep "/" (lib.subtractLists (localNames config) (localNames router.config))}/${
-          router.config.networkd.interfaces.lan.ipv4 { hostId = 1; }
-        }"
-      ) (lib.removeAttrs my.nodes.routers.hosts [ my.node.name ])
+        name: router: "/${siteDomain name}/${router.config.networkd.interfaces.lan.ipv4 { hostId = 1; }}"
+      ) otherRouters
       ++ [
-        # Never forward other names without a dot. Routers that forward them
-        # to each other do so in an endless loop.
+        # Answer for this router's own domain, and never forward it.
+        "/internal/"
+        # Never forward names without a dot either.
         "//"
         "/ts.net/100.100.100.100"
       ];
