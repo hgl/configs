@@ -41,4 +41,4 @@ lib.mapAttrs (
       uuidgen >$uuid
     '';
   }
-) (import ../../private/vpn/clients.nix)
+) my.lib.vpn.ipsec

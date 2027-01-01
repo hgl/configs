@@ -25,6 +25,7 @@ let
   hostNames = {
     rcn = [ my.nodes.rcn.config.networking.fqdn ];
     rcn-cx = [ my.nodes.rcn-cx.config.networking.fqdn ];
+    ruk = [ my.nodes.ruk.config.networking.fqdn ];
     sus = [ my.nodes.sus.config.networking.fqdn ];
     suk = [ my.nodes.suk.config.networking.fqdn ];
   };

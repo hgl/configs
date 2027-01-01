@@ -37,7 +37,6 @@
   nix = {
     settings = {
       auto-optimise-store = true;
-      substituters = lib.mkForce [ "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store" ];
     };
     extraOptions = ''
       keep-outputs = true
@@ -46,28 +45,12 @@
     '';
   };
 
-  time.timeZone = "Asia/Shanghai";
-
   users.mutableUsers = false;
   users.users.root = {
     shell = pkgs.fish;
   };
   programs.fish = {
     enable = true;
-  };
-
-  networking = {
-    nameservers = [ "223.5.5.5" ];
-    timeServers = [
-      "ntp.aliyun.com"
-      "ntp1.aliyun.com"
-      "ntp2.aliyun.com"
-      "ntp3.aliyun.com"
-      "ntp4.aliyun.com"
-      "ntp5.aliyun.com"
-      "ntp6.aliyun.com"
-      "ntp7.aliyun.com"
-    ];
   };
 
   boot.kernel.sysctl = {

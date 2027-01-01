@@ -29,7 +29,10 @@
     };
     nix-networkd-unstable-nixos = {
       url = "github:hgl/nix-networkd";
-      # url = "/Users/hgl/dev/nix/nix-networkd";
+      inputs.nixpkgs.follows = "nixpkgs-unstable-nixos";
+    };
+    networkd-watcher-unstable-nixos = {
+      url = "github:hgl/networkd-watcher";
       inputs.nixpkgs.follows = "nixpkgs-unstable-nixos";
     };
     nixverse = {

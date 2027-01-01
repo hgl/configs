@@ -104,6 +104,26 @@
         "type": "github"
       }
     },
+    "networkd-watcher-unstable-nixos": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable-nixos"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798671595,
+        "narHash": "sha256-lTLn2XWfgMq8hRPKYFJTIgphDuZ98KLGEaX0121bhMU=",
+        "owner": "hgl",
+        "repo": "networkd-watcher",
+        "rev": "05fbdc149cf9f1bb0b7f1cd45a60ead49c15f0cb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hgl",
+        "repo": "networkd-watcher",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -152,11 +172,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796508203,
-        "narHash": "sha256-bpEITq4U8uij9vzGeFpOnZh60uIufBH2gngTuHpHgYs=",
+        "lastModified": 1798672471,
+        "narHash": "sha256-pfIfeK+Wq5Wjq4lNwggIyxcL/zfCOzdzMpscb3QWKIM=",
         "owner": "hgl",
         "repo": "nix-networkd",
-        "rev": "f576fa6c041c9e0665c51a5e1c15b9fc91769c42",
+        "rev": "c37104840a811f95be69ce770b192dad44e3ad8d",
         "type": "github"
       },
       "original": {
@@ -316,6 +336,7 @@
         "disko-unstable-nixos": "disko-unstable-nixos",
         "home-manager-unstable-darwin": "home-manager-unstable-darwin",
         "home-manager-unstable-nixos": "home-manager-unstable-nixos",
+        "networkd-watcher-unstable-nixos": "networkd-watcher-unstable-nixos",
         "nix-darwin-unstable": "nix-darwin-unstable",
         "nix-networkd-unstable-nixos": "nix-networkd-unstable-nixos",
         "nixpkgs-unstable": "nixpkgs-unstable",

@@ -3,9 +3,8 @@
   services.adguardhome = {
     enable = true;
     mutableSettings = false;
-    host = "[::1]";
-    port = 5380;
     settings = {
+      http.address = "[::1]:5380";
       dns = {
         bind_hosts = [ "::1" ];
         port = 1053;
@@ -46,10 +45,9 @@
       }
     ];
     locations."/" = {
-      proxyPass = "http://${config.services.adguardhome.host}:${toString config.services.adguardhome.port}/";
+      proxyPass = "http://${config.services.adguardhome.settings.http.address}/";
       recommendedProxySettings = true;
     };
   };
 
-  networkd.hostNameAliases = [ "adguard" ];
 }

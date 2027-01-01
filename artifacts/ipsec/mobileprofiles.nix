@@ -7,9 +7,7 @@
   my,
 }:
 let
-  clients = lib.filterAttrs (_: client: !(client.disabled or false)) (
-    import ../../private/vpn/clients.nix
-  );
+  clients = lib.filterAttrs (_: client: !client.disabled) my.lib.vpn.ipsec;
   servers = lib.mapAttrsToList (_: router: router.config.networking.fqdn) my.nodes.routers.hosts;
 in
 lib.mapAttrs (

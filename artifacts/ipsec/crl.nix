@@ -1,4 +1,4 @@
-# Revokes the certificates of the disabled VPN clients.
+# Revokes the certificates of the VPN clients that lost IPsec access.
 {
   lib,
   mkArtifact,
@@ -6,9 +6,7 @@
   my,
 }:
 let
-  disabled = lib.filterAttrs (_: client: client.disabled or false) (
-    import ../../private/vpn/clients.nix
-  );
+  disabled = lib.filterAttrs (_: client: client.disabled) my.lib.vpn.ipsec;
 in
 lib.optionalAttrs (disabled != { }) {
   crl = mkArtifact {

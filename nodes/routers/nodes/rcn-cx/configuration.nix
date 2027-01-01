@@ -1,0 +1,3 @@
+{
+  imports = [ ../../china.nix ];
+}

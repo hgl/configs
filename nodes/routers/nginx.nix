@@ -16,31 +16,13 @@
     defaultListen = [
       {
         addr = "[::]";
-        port = 2;
-        ssl = true;
-      }
-      {
-        addr = "[::]";
         port = 443;
         ssl = true;
       }
     ];
-    commonHttpConfig = ''
-      map $server_port $https_port {
-        default "";
-        3 2;
-        80 443;
-      }
-    '';
-
     virtualHosts = {
       http = {
         listen = [
-          {
-            addr = "[::]";
-            port = 3;
-            extraParameters = [ "ipv6only=off" ];
-          }
           {
             addr = "[::]";
             port = 80;
@@ -49,8 +31,8 @@
         ];
         serverName = "\"\"";
         default = true;
-        extraConfig = ''
-          return 301 https://$host:$https_port$request_uri;
+        extraConfig = lib.mkDefault ''
+          return 301 https://${config.networking.fqdn}$request_uri;
         '';
       };
       host = {
@@ -86,6 +68,6 @@
   };
 
   networkd.interfaces.wan.nftables.chains.filter.input.filter = ''
-    meta l4proto { tcp, udp } th dport { 2, 3, 443, 80 } accept comment "Allow HTTP(S)"
+    meta l4proto { tcp, udp } th dport { 443, 80 } accept comment "Allow HTTP(S)"
   '';
 }

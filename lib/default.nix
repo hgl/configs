@@ -5,6 +5,8 @@
 }:
 {
   inherit (my.inputs.nix-networkd-unstable-nixos.lib) decToHex;
+  mkVpnClients = import ./mkVpnClients.nix lib;
+  vpn = my.lib.mkVpnClients (import ../private/vpn/clients.nix);
   addressPortString =
     {
       address ? "",
