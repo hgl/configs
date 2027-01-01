@@ -64,7 +64,7 @@ in
     path = [
       config.systemd.package
       config.services.tailscale.package
-      pkgs.iputils
+      pkgs.dnsutils
       pkgs.jq
     ];
     script = ''
@@ -72,7 +72,8 @@ in
       while :; do
         ssh=no wan=no ts=no
         systemctl is-active --quiet sshd.service && ssh=yes
-        ping -c 1 -W 3 ${lib.head config.networking.nameservers} >/dev/null 2>&1 && wan=yes
+        # Some ISPs' resolvers don't answer pings.
+        dig +time=3 +tries=1 @${lib.head config.networking.nameservers} ${config.networking.domain} >/dev/null 2>&1 && wan=yes
         [[ $(tailscale status --json 2>/dev/null | jq -r .BackendState) == Running ]] && ts=yes
         echo "sshd=$ssh wan=$wan tailscale=$ts"
         if [[ $ssh == yes && $wan == yes && $ts == yes ]]; then
